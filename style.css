@@ -1,0 +1,168 @@
+/* Crinkle site. One stylesheet. No external fonts, images or scripts. */
+
+:root {
+  --bg: #17141A;      /* warm near-black */
+  --text: #F3EEE4;    /* warm off-white */
+  --quiet: #B9B1A5;   /* secondary text */
+  --rule: #332D38;    /* hairlines */
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 41rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+@media (min-width: 40rem) {
+  .page {
+    padding: 5.5rem 2rem 7rem;
+  }
+}
+
+/* Small link back to the front page, above the title of a legal page. */
+.home {
+  display: inline-block;
+  margin-bottom: 2.5rem;
+  padding: 0.5rem 0;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.home:hover {
+  color: var(--text);
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2.125rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  margin: 3.25rem 0 0.9rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+p,
+ul {
+  margin: 0 0 1.15rem;
+}
+
+ul {
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.65rem;
+  padding-left: 0.15rem;
+}
+
+li::marker {
+  color: var(--quiet);
+}
+
+strong {
+  font-weight: 650;
+}
+
+/* The line under a title: effective date, or the one-line description. */
+.meta {
+  margin-bottom: 2.25rem;
+  color: var(--quiet);
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgba(243, 238, 228, 0.45);
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--text);
+  color: var(--bg);
+}
+
+footer {
+  margin-top: 4.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+footer nav a {
+  padding: 0.5rem 0;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .home,
+  footer nav {
+    display: none;
+  }
+
+  footer,
+  .meta,
+  li::marker {
+    color: #000;
+  }
+}
